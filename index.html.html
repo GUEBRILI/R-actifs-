@@ -1,0 +1,1760 @@
+أفهم أنك تريد الكود المصحح الأخير لـ حمض البيركلوريك (Acide perchlorique)، وليس للميثانول. إليك الكود الكامل المصحح:
+الكود الكامل المصحح لـ حمض البيركلوريك (Acide perchlorique - HClO4) جاهز للتحميل:
+
+[📄 emergency_card_fixed.html](sandbox:///mnt/agents/output/emergency_card_fixed.html)
+
+أو يمكنك نسخ الكود الكامل من هنا:
+
+```html
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche d'urgence numerique | Acide perchlorique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --emergency: #dc2626;
+            --emergency-light: #fee2e2;
+            --emergency-dark: #991b1b;
+            --poison-purple: #7c3aed;
+            --poison-light: #ede9fe;
+            --police-blue: #0066ff;
+            --safety-green: #16a34a;
+            --safety-dark: #15803d;
+            --safety-light: #dcfce7;
+            --warning-orange: #f59e0b;
+            --info-blue: #0ea5e9;
+            --bg-light: #f8fafc;
+            --bg-card: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --perchloric-red: #dc2626;
+            --perchloric-light: #fee2e2;
+            --oxidizer-yellow: #f59e0b;
+        }
+
+        body {
+            font-family: 'Inter', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Flash Banner */
+        .flash-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--emergency-dark) 0%, var(--emergency) 100%);
+            padding: 8px;
+            text-align: center;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.5);
+            border-bottom: 2px solid var(--emergency-dark);
+        }
+
+        .flashing-light {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #fff 0%, #ff6b6b 30%, #dc2626 70%);
+            border-radius: 50%;
+            animation: flash 0.8s infinite;
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.9);
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.85); }
+        }
+
+        .flash-text {
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 55px 15px 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .company-name {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .emergency-badge {
+            display: inline-block;
+            background: var(--perchloric-red);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        /* Chemical Info */
+        .chemical-info {
+            background: linear-gradient(135deg, var(--perchloric-light) 0%, white 100%);
+            border: 2px solid var(--perchloric-red);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .chemical-formula {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--perchloric-red);
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 5px;
+        }
+
+        .chemical-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .chemical-cas {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .oxidizer-warning {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid var(--oxidizer-yellow);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #92400e;
+        }
+
+        .oxidizer-warning i {
+            font-size: 1.2rem;
+            animation: flame 1.5s infinite;
+        }
+
+        @keyframes flame {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Golden Timer */
+        .golden-timer {
+            background: linear-gradient(135deg, var(--safety-dark) 0%, var(--safety-green) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+            border: 2px solid var(--safety-green);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .golden-timer.warning {
+            background: linear-gradient(135deg, #d97706 0%, var(--warning-orange) 100%);
+            border-color: var(--warning-orange);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .golden-timer.danger {
+            background: linear-gradient(135deg, var(--emergency-dark) 0%, var(--emergency) 100%);
+            border-color: var(--emergency);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .timer-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .timer-left i {
+            font-size: 1rem;
+            animation: pulse-timer 1.5s infinite;
+        }
+
+        @keyframes pulse-timer {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes hourglass-flip {
+            0% { transform: rotate(0deg); }
+            45% { transform: rotate(180deg); }
+            55% { transform: rotate(180deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        #hourglassIcon {
+            animation: hourglass-flip 3s ease-in-out infinite;
+        }
+
+        .timer-display {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Inter', monospace;
+            direction: ltr;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            letter-spacing: 3px;
+        }
+
+        .timer-label {
+            font-size: 0.65rem;
+            opacity: 0.9;
+            max-width: 80px;
+            line-height: 1.3;
+        }
+
+        /* Emergency Numbers Grid */
+        .grid-numbers {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .num-box {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .num-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: currentColor;
+        }
+
+        .num-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .num-box:active {
+            transform: scale(0.98);
+        }
+
+        .num-box.emergency { 
+            border-color: var(--emergency); 
+            color: var(--emergency); 
+            background: linear-gradient(to bottom, var(--emergency-light), white);
+        }
+        .num-box.emergency::before { background: var(--emergency); }
+
+        .num-box.hse { 
+            border-color: var(--safety-green); 
+            color: var(--safety-green); 
+            background: linear-gradient(to bottom, var(--safety-light), white);
+        }
+        .num-box.hse::before { background: var(--safety-green); }
+
+        .num-box.poison { 
+            border-color: var(--poison-purple); 
+            color: var(--poison-purple); 
+            background: linear-gradient(to bottom, var(--poison-light), white);
+        }
+        .num-box.poison::before { background: var(--poison-purple); }
+
+        .num-icon-3d {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            animation: icon3d 3s ease-in-out infinite;
+        }
+
+        @keyframes icon3d {
+            0%, 100% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+            25% { transform: rotateY(15deg) rotateX(5deg) scale(1.1); }
+            50% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+            75% { transform: rotateY(-15deg) rotateX(-5deg) scale(1.1); }
+        }
+
+        .num-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .num-main {
+            font-size: 1.1rem;
+            font-weight: 900;
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            display: block;
+            color: var(--text-primary);
+        }
+
+        .num-sub {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        .num-24h {
+            font-size: 0.55rem;
+            color: var(--safety-green);
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* ===== EPI Section - Collapsible ===== */
+        .epi-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--perchloric-red);
+        }
+
+        .epi-title {
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 900;
+            color: var(--perchloric-red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .epi-title-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--perchloric-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            animation: icon3d-spin 4s linear infinite;
+        }
+
+        @keyframes icon3d-spin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .epi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .epi-item {
+            background: linear-gradient(135deg, var(--perchloric-light) 0%, white 100%);
+            border: 1px solid var(--perchloric-red);
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .epi-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15);
+        }
+
+        .epi-item.active {
+            border-color: var(--emergency-dark);
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.25);
+        }
+
+        .epi-symbol {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+            animation: symbol-pulse 2s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .epi-item.active .epi-symbol {
+            animation: symbol-active 0.6s ease;
+            transform: scale(1.1);
+        }
+
+        @keyframes symbol-pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+            50% { transform: scale(1.05); box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3); }
+        }
+
+        @keyframes symbol-active {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.15) rotate(180deg); }
+            100% { transform: scale(1.1) rotate(360deg); }
+        }
+
+        .symbol-respiratory { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .symbol-hands { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .symbol-eyes { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .symbol-body { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .symbol-feet { background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); }
+        .symbol-shower { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+
+        .epi-label-ar {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+            line-height: 1.2;
+        }
+
+        .epi-label-fr {
+            font-size: 0.65rem;
+            color: #6b21a8;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .epi-label-en {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+        }
+
+        /* Collapsible EPI Details */
+        .epi-details {
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 6px;
+            margin-top: 0;
+            padding: 0 6px;
+            border: 1px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .epi-item.active .epi-details {
+            max-height: 250px;
+            padding: 8px 6px;
+            margin-top: 8px;
+            border-color: rgba(220, 38, 38, 0.3);
+        }
+
+        .epi-details-content {
+            text-align: center;
+            font-size: 0.72rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease 0.1s;
+        }
+
+        .epi-item.active .epi-details-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .epi-details-content strong {
+            color: var(--perchloric-red);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.78rem;
+        }
+
+        .epi-details-content .detail-fr {
+            color: #6b21a8;
+            font-size: 0.68rem;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .epi-details-content .detail-en {
+            color: var(--text-secondary);
+            font-size: 0.63rem;
+            margin-top: 2px;
+        }
+
+        .epi-details-content .detail-ar {
+            color: var(--perchloric-red);
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-top: 2px;
+            margin-bottom: 4px;
+        }
+
+        /* Toggle Icon */
+        .epi-toggle {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: var(--perchloric-red);
+            transition: all 0.3s ease;
+        }
+
+        .epi-item.active .epi-toggle {
+            transform: rotate(180deg);
+            color: var(--emergency-dark);
+        }
+
+        /* ===== First Aid Protocol - Collapsible ===== */
+        .aid-protocol {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--emergency);
+        }
+
+        .aid-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--emergency-light);
+        }
+
+        .aid-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--emergency);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        .aid-title-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--emergency);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            animation: pulse-icon 2s infinite;
+        }
+
+        @keyframes pulse-icon {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+            50% { transform: scale(1.1); box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+        }
+
+        .aid-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .instruction {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 100%);
+            border: 2px solid var(--emergency);
+            border-left: 5px solid var(--emergency);
+            border-radius: 10px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .instruction:hover {
+            transform: translateX(3px);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.15);
+        }
+
+        .instruction:last-child {
+            margin-bottom: 0;
+        }
+
+        .instruction.inhalation { border-color: var(--emergency); border-left-color: var(--emergency); }
+        .instruction.eye { border-color: var(--police-blue); border-left-color: var(--police-blue); background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%); }
+        .instruction.skin { border-color: var(--poison-purple); border-left-color: var(--poison-purple); background: linear-gradient(135deg, #f5f3ff 0%, #ffffff 100%); }
+        .instruction.ingestion { border-color: var(--safety-green); border-left-color: var(--safety-green); background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); }
+
+        .instruction-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .instruction-header:hover {
+            filter: brightness(0.97);
+        }
+
+        .instruction.inhalation .instruction-header { background: linear-gradient(135deg, var(--emergency-light) 0%, white 100%); }
+        .instruction.eye .instruction-header { background: linear-gradient(135deg, #dbeafe 0%, white 100%); }
+        .instruction.skin .instruction-header { background: linear-gradient(135deg, #ede9fe 0%, white 100%); }
+        .instruction.ingestion .instruction-header { background: linear-gradient(135deg, #dcfce7 0%, white 100%); }
+
+        .instruction-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            color: white;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .instruction.inhalation .instruction-number { background: var(--emergency); }
+        .instruction.eye .instruction-number { background: var(--police-blue); }
+        .instruction.skin .instruction-number { background: var(--poison-purple); }
+        .instruction.ingestion .instruction-number { background: var(--safety-green); }
+
+        .instruction-icon-main {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            margin-right: 10px;
+            animation: icon-float 3s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes icon-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-3px) rotate(-5deg); }
+        }
+
+        .instruction.active .instruction-icon-main {
+            animation: icon-spin-active 0.6s ease;
+        }
+
+        @keyframes icon-spin-active {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.15) rotate(360deg); }
+        }
+
+        .instruction.inhalation .instruction-icon-main { background: var(--emergency); }
+        .instruction.eye .instruction-icon-main { background: var(--police-blue); }
+        .instruction.skin .instruction-icon-main { background: var(--poison-purple); }
+        .instruction.ingestion .instruction-icon-main { background: var(--safety-green); }
+
+        .instruction-title {
+            flex: 1;
+            font-weight: 900;
+            font-size: 0.95rem;
+        }
+
+        .instruction-toggle {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: all 0.4s ease;
+            margin-left: 5px;
+        }
+
+        .instruction.active .instruction-toggle {
+            transform: rotate(180deg);
+            color: var(--emergency);
+        }
+
+        /* Collapsible Instruction Content */
+        .instruction-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 15px;
+            border-top: 1px solid transparent;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .instruction.active .instruction-content {
+            max-height: 1200px;
+            padding: 15px;
+            border-top-color: rgba(0,0,0,0.05);
+        }
+
+        .instruction-steps {
+            list-style: none;
+            padding: 0;
+            opacity: 0;
+            transform: translateY(-15px);
+            transition: all 0.4s ease 0.15s;
+        }
+
+        .instruction.active .instruction-steps {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .instruction-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .instruction-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            background: var(--info-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            flex: 1;
+        }
+
+        .step-ar {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .step-fr {
+            font-size: 0.75rem;
+            color: #6b21a8;
+            font-style: italic;
+            margin-bottom: 2px;
+        }
+
+        .step-en {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid var(--warning-orange);
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .warning-box i {
+            color: var(--warning-orange);
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+
+        .warning-text {
+            font-size: 0.8rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .warning-fr {
+            font-size: 0.7rem;
+            color: #6b21a8;
+            font-style: italic;
+        }
+
+        .warning-ar {
+            font-size: 0.78rem;
+            color: var(--emergency);
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        /* ===== FDS/SDS Buttons ===== */
+        .fds-section {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .fds-title {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .fds-title-icon {
+            width: 30px;
+            height: 30px;
+            background: var(--police-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            animation: pulse-icon 2.5s infinite;
+        }
+
+        .fds-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .fds-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fds-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .fds-btn:hover::before {
+            left: 100%;
+        }
+
+        .fds-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .fds-btn:active {
+            transform: scale(0.97);
+        }
+
+        .fds-btn-french {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+        }
+
+        .fds-btn-english {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+        }
+
+        .fds-btn i {
+            font-size: 1rem;
+            animation: icon3d-wiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes icon3d-wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .fds-hint {
+            text-align: center;
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 12px;
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        footer strong {
+            color: var(--text-primary);
+            font-size: 0.75rem;
+        }
+
+        /* Alert Modal */
+        .alert-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .alert-modal.active {
+            display: flex;
+        }
+
+        .alert-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            max-width: 300px;
+            width: 90%;
+            border: 3px solid var(--emergency);
+            animation: alert-pop 0.3s ease;
+        }
+
+        @keyframes alert-pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .alert-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--emergency);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 1.6rem;
+            color: white;
+            animation: alert-bounce 1s infinite;
+        }
+
+        @keyframes alert-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .alert-title {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--emergency);
+            margin-bottom: 8px;
+        }
+
+        .alert-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .alert-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .alert-btn {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .alert-btn.confirm {
+            background: var(--emergency);
+            color: white;
+        }
+
+        .alert-btn.cancel {
+            background: var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .alert-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-numbers {
+                grid-template-columns: 1fr;
+            }
+            
+            .epi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .golden-timer {
+                flex-direction: column;
+                gap: 6px;
+            }
+            
+            .timer-display {
+                font-size: 1.6rem;
+            }
+            
+            .timer-label {
+                max-width: none;
+                font-size: 0.65rem;
+            }
+            
+            .flash-text {
+                font-size: 0.8rem;
+                letter-spacing: 1px;
+            }
+            
+            .company-name {
+                font-size: 1.2rem;
+            }
+            
+            .instruction-header {
+                flex-wrap: wrap;
+            }
+            
+            .instruction-title {
+                font-size: 0.85rem;
+            }
+            
+            .alert-btns {
+                grid-template-columns: 1fr;
+            }
+
+            .fds-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .grid-numbers {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Alert Modal -->
+    <div class="alert-modal" id="alertModal">
+        <div class="alert-content">
+            <div class="alert-icon">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <div class="alert-title">Alerte Urgence</div>
+            <div class="alert-text">
+                Une alerte sera envoyee a toutes les equipes de secours avec votre position geographique.
+            </div>
+            <div class="alert-btns">
+                <button class="alert-btn confirm" onclick="sendEmergencyAlert()">
+                    <i class="fa-solid fa-check"></i> Confirmer
+                </button>
+                <button class="alert-btn cancel" onclick="closeAlert()">
+                    <i class="fa-solid fa-xmark"></i> Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flashing Banner -->
+    <div class="flash-banner">
+        <div class="flashing-light"></div>
+        <div class="flash-text">URGENCE CHIMIQUE</div>
+        <div class="flashing-light"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="company-name">Fiche d'urgence numerique</div>
+            <div class="emergency-badge">Acide perchlorique HClO4 - Donnees de securite</div>
+        </div>
+
+        <!-- Chemical Info -->
+        <div class="chemical-info">
+            <div class="chemical-formula">HClO4</div>
+            <div class="chemical-name">Acide perchlorique | Perchloric acid</div>
+            <div class="chemical-cas">CAS: 7601-90-3 | EC: 231-512-4 | Solution 60-70%</div>
+            
+            <div class="oxidizer-warning">
+                <i class="fa-solid fa-fire-flame-curved"></i>
+                <span>Oxydant fort + Acide fort | Strong oxidizer + Strong acid</span>
+            </div>
+        </div>
+
+        <!-- Emergency Response Timer -->
+        <div class="golden-timer" id="goldenTimer">
+            <div class="timer-left">
+                <i class="fa-solid fa-hourglass-half" id="hourglassIcon"></i>
+                <span>Minuteur d'urgence</span>
+            </div>
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="timer-label">Chaque minute compte</div>
+        </div>
+
+        <!-- Emergency Numbers -->
+        <div class="grid-numbers">
+            <a href="tel:14" class="num-box emergency">
+                <div class="num-icon-3d">
+                    <i class="fa-solid fa-truck-medical"></i>
+                </div>
+                <span class="num-label">SAMU - Ambulance</span>
+                <span class="num-main">14</span>
+            </a>
+            
+            <a href="tel:0560810682" class="num-box hse">
+                <div class="num-icon-3d">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <span class="num-label">Responsable HSE</span>
+                <span class="num-main">0560 81 06 82</span>
+            </a>
+            
+            <a href="tel:023367777" class="num-box poison">
+                <div class="num-icon-3d">
+                    <i class="fa-solid fa-skull-crossbones"></i>
+                </div>
+                <span class="num-label">Centre Antipoison<br>National</span>
+                <span class="num-main">023 36 77 77</span>
+                <span class="num-sub">N&deg; court: 10 32</span>
+                <span class="num-24h"><i class="fa-solid fa-clock"></i> Disponible 24h/24</span>
+            </a>
+        </div>
+
+        <!-- EPI Section - Collapsible Icons -->
+        <div class="epi-section">
+            <div class="epi-title">
+                <div class="epi-title-icon">
+                    <i class="fa-solid fa-shield-virus"></i>
+                </div>
+                <span>EPI - Equipements de Protection Individuelle</span>
+            </div>
+            
+            <div class="epi-grid">
+                <div class="epi-item" onclick="toggleEpi(this)">
+                    <div class="epi-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="epi-symbol symbol-respiratory">
+                        <i class="fa-solid fa-head-side-mask"></i>
+                    </div>
+                    <div class="epi-label-ar">قناع تنفسي</div>
+                    <div class="epi-label-fr">Masque respiratoire</div>
+                    <div class="epi-label-en">Respiratory mask</div>
+                    
+                    <div class="epi-details">
+                        <div class="epi-details-content">
+                            <strong>FDS Symbol: M017</strong>
+                            <div class="detail-ar">حماية تنفسية ضد بخار الأحماض (فلتر E - أصفر)</div>
+                            <div class="detail-fr">Protection respiratoire anti-vapeurs acides (filtre E - jaune)</div>
+                            <div class="detail-en">Respiratory protection against acid vapors (E filter - yellow)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="epi-item" onclick="toggleEpi(this)">
+                    <div class="epi-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="epi-symbol symbol-hands">
+                        <i class="fa-solid fa-hand-sparkles"></i>
+                    </div>
+                    <div class="epi-label-ar">قفازات واقية</div>
+                    <div class="epi-label-fr">Gants de protection</div>
+                    <div class="epi-label-en">Protective gloves</div>
+                    
+                    <div class="epi-details">
+                        <div class="epi-details-content">
+                            <strong>FDS Symbol: M009</strong>
+                            <div class="detail-ar">قفازات نيوبرين أو بوتيل مقاومة للأحماض القوية (&gt;0.4مم)</div>
+                            <div class="detail-fr">Gants neoprene ou butyle resistants aux acides forts</div>
+                            <div class="detail-en">Neoprene or butyl gloves resistant to strong acids (&gt;0.4mm)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="epi-item" onclick="toggleEpi(this)">
+                    <div class="epi-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="epi-symbol symbol-eyes">
+                        <i class="fa-solid fa-glasses"></i>
+                    </div>
+                    <div class="epi-label-ar">نظارات واقية</div>
+                    <div class="epi-label-fr">Lunettes de securite</div>
+                    <div class="epi-label-en">Safety goggles</div>
+                    
+                    <div class="epi-details">
+                        <div class="epi-details-content">
+                            <strong>FDS Symbol: M004</strong>
+                            <div class="detail-ar">نظارات محكمة الإغلاق ضد بخار الأحماض والرذاذ</div>
+                            <div class="detail-fr">Lunettes etanches contre vapeurs et eclaboussures acides</div>
+                            <div class="detail-en">Sealed goggles against acid vapor and splashes</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="epi-item" onclick="toggleEpi(this)">
+                    <div class="epi-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="epi-symbol symbol-body">
+                        <i class="fa-solid fa-vest"></i>
+                    </div>
+                    <div class="epi-label-ar">بدلة واقية</div>
+                    <div class="epi-label-fr">Combinaison</div>
+                    <div class="epi-label-en">Protective suit</div>
+                    
+                    <div class="epi-details">
+                        <div class="epi-details-content">
+                            <strong>FDS Symbol: M010</strong>
+                            <div class="detail-ar">بدلة مقاومة للأحماض والمؤكسدات</div>
+                            <div class="detail-fr">Combinaison resistante aux acides et oxydants</div>
+                            <div class="detail-en">Acid and oxidizer resistant suit</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="epi-item" onclick="toggleEpi(this)">
+                    <div class="epi-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="epi-symbol symbol-feet">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+                    <div class="epi-label-ar">أحذية مقاومة</div>
+                    <div class="epi-label-fr">Chaussures securite</div>
+                    <div class="epi-label-en">Safety boots</div>
+                    
+                    <div class="epi-details">
+                        <div class="epi-details-content">
+                            <strong>FDS Symbol: M008</strong>
+                            <div class="detail-ar">أحذية مقاومة للأحماض ومضادة للانزلاق</div>
+                            <div class="detail-fr">Chaussures resistantes aux acides et antiderapantes</div>
+                            <div class="detail-en">Acid resistant anti-slip rubber boots</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="epi-item" onclick="toggleEpi(this)">
+                    <div class="epi-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="epi-symbol symbol-shower">
+                        <i class="fa-solid fa-shower"></i>
+                    </div>
+                    <div class="epi-label-ar">دش طوارئ</div>
+                    <div class="epi-label-fr">Douche securite</div>
+                    <div class="epi-label-en">Safety shower</div>
+                    
+                    <div class="epi-details">
+                        <div class="epi-details-content">
+                            <strong>FDS Symbol: E002</strong>
+                            <div class="detail-ar">دش ومحطة غسل العيون بالقرب (&lt;10 ثوانٍ)</div>
+                            <div class="detail-fr">Douche et lave-yeux a proximite (&lt;10s)</div>
+                            <div class="detail-en">Emergency shower &amp; eyewash nearby (&lt;10s)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- First Aid Protocol - Collapsible -->
+        <div class="aid-protocol">
+            <div class="aid-header">
+                <div class="aid-title">
+                    <div class="aid-title-icon">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <span>Protocole de Premiers Secours</span>
+                </div>
+                <div class="aid-subtitle">Acide fort + Oxydant fort | Strong acid + Strong oxidizer</div>
+            </div>
+            
+            <!-- Inhalation -->
+            <div class="instruction inhalation">
+                <div class="instruction-header" onclick="toggleInstruction(this)">
+                    <div class="instruction-number">1</div>
+                    <div class="instruction-icon-main">
+                        <i class="fa-solid fa-lungs"></i>
+                    </div>
+                    <div class="instruction-title">الاستنشاق | Inhalation</div>
+                    <div class="instruction-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="instruction-content">
+                    <ul class="instruction-steps">
+                        <li class="instruction-step">
+                            <span class="step-number">1</span>
+                            <div class="step-text">
+                                <div class="step-ar">انقل المصاب فوراً إلى الهواء النقي المفتوح، بعيداً عن مصدر التسرب</div>
+                                <div class="step-fr">Transporter immediatement a l'air libre, loin de la source de fuite</div>
+                                <div class="step-en">Move victim immediately to fresh air, away from leak source</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">2</span>
+                            <div class="step-text">
+                                <div class="step-ar">أبقِ المصاب مستلقياً في وضع مريح، رأسه مرفوع قليلاً</div>
+                                <div class="step-fr">Garder allonge, tete legerement surelevee</div>
+                                <div class="step-en">Keep lying down, head slightly elevated</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">3</span>
+                            <div class="step-text">
+                                <div class="step-ar">إذا كان التنفس متقطعاً أو متوقفاً، قم بإنعاشه فوراً (RCP)</div>
+                                <div class="step-fr">Si respiration irreguliere ou arretee, commencer RCP immediatement</div>
+                                <div class="step-en">If breathing irregular or stopped, start CPR immediately</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">4</span>
+                            <div class="step-text">
+                                <div class="step-ar">راقب علامات: صعوبة التنفس، سعال، أزيز، رغوة وردية (وذمة رئوية)</div>
+                                <div class="step-fr">Surveiller: dyspnee, toux, sifflement, ecume rose (oedeme pulmonaire)</div>
+                                <div class="step-en">Watch for: breathing difficulty, cough, wheezing, pink froth (pulmonary edema)</div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="warning-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <div class="warning-ar">الوذمة الرئوية قد تتأخر 24-48 ساعة | يجب النقل الطبي الطارئ حتى لو اختفت الأعراض</div>
+                            <div class="warning-text">Oedeme pulmonaire peut etre retarde 24-48h | Pulmonary edema may be delayed</div>
+                            <div class="warning-fr">Transport medical d'urgence obligatoire meme si les symptomes disparaissent</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Eyes -->
+            <div class="instruction eye">
+                <div class="instruction-header" onclick="toggleInstruction(this)">
+                    <div class="instruction-number">2</div>
+                    <div class="instruction-icon-main">
+                        <i class="fa-solid fa-eye-dropper"></i>
+                    </div>
+                    <div class="instruction-title">العين | Yeux</div>
+                    <div class="instruction-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="instruction-content">
+                    <ul class="instruction-steps">
+                        <li class="instruction-step">
+                            <span class="step-number">1</span>
+                            <div class="step-text">
+                                <div class="step-ar">اغسل العين فوراً بالماء الجاري النظيف لمدة 20 دقيقة على الأقل</div>
+                                <div class="step-fr">Rincer immediatement a l'eau courante ≥20 min (acide fort)</div>
+                                <div class="step-en">Rinse immediately with running water for ≥20 minutes (strong acid)</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">2</span>
+                            <div class="step-text">
+                                <div class="step-ar">افتح الجفن بعناية باستخدام أصابع نظيفة للتأكد من وصول الماء للعين</div>
+                                <div class="step-fr">Ouvrir paupiere delicatement avec doigts propres pour assurer rincage</div>
+                                <div class="step-en">Open eyelid carefully with clean fingers to ensure thorough rinsing</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">3</span>
+                            <div class="step-text">
+                                <div class="step-ar">أزل العدسات اللاصقة إذا أمكن، استمر في الغسل أثناء النقل للمستشفى</div>
+                                <div class="step-fr">Retirer lentilles si possible, continuer rincage pendant transport</div>
+                                <div class="step-en">Remove lenses if possible, continue rinsing during transport to hospital</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">4</span>
+                            <div class="step-text">
+                                <div class="step-ar">استدعِ الإسعاف فوراً - حمض البيركلوريك يسبب حروقاً عميقة وعمى محتمل</div>
+                                <div class="step-fr">Appeler secours immediatement - brulures profondes et cecite possible</div>
+                                <div class="step-en">Call emergency immediately - deep burns and possible blindness</div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="warning-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <div class="warning-ar">لا تستخدم المحلول الفسيولوجي قبل الفحص الطبي | الغسل المطول إلزامي (≥20 دقيقة) - حمض شديد التآكل</div>
+                            <div class="warning-text">Ne pas utiliser serum physiologique avant examen medical | Do not use saline before medical exam</div>
+                            <div class="warning-fr">Rincage prolonge obligatoire (≥20 min) - acide tres corrosif</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skin -->
+            <div class="instruction skin">
+                <div class="instruction-header" onclick="toggleInstruction(this)">
+                    <div class="instruction-number">3</div>
+                    <div class="instruction-icon-main">
+                        <i class="fa-solid fa-hand-dots"></i>
+                    </div>
+                    <div class="instruction-title">الجلد | Peau</div>
+                    <div class="instruction-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="instruction-content">
+                    <ul class="instruction-steps">
+                        <li class="instruction-step">
+                            <span class="step-number">1</span>
+                            <div class="step-text">
+                                <div class="step-ar">أزل الملابس الملوثة فوراً، بما في ذلك الأحذية والجوارب والمجوهرات</div>
+                                <div class="step-fr">Retirer immediatement vetements contamines, chaussures, bijoux</div>
+                                <div class="step-en">Remove contaminated clothing immediately, including shoes, jewelry</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">2</span>
+                            <div class="step-text">
+                                <div class="step-ar">اغسل الجلد بالماء الجاري الكثير لمدة 20 دقيقة على الأقل</div>
+                                <div class="step-fr">Laver peau avec abondance d'eau courante pendant ≥20 min</div>
+                                <div class="step-en">Wash skin with copious running water for at least 20 minutes</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">3</span>
+                            <div class="step-text">
+                                <div class="step-ar">استخدم دش الطوارئ إذا كان التلوث واسعاً - لا تفرك الجلد</div>
+                                <div class="step-fr">Utiliser douche de securite si contamination etendue - ne pas frotter</div>
+                                <div class="step-en">Use safety shower if widespread contamination - do not rub skin</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">4</span>
+                            <div class="step-text">
+                                <div class="step-ar">حروق البيركلوريك يسبب حروقاً كيميائية عميقة - استشر الطبيب فوراً</div>
+                                <div class="step-fr">Brulures chimiques profondes - consultez medecin immediatement</div>
+                                <div class="step-en">Deep chemical burns - seek medical advice immediately</div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="warning-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <div class="warning-ar">لا تضع الكريمات قبل استشارة الطبيب | خطر حبس المادة الكيميائية في الجلد</div>
+                            <div class="warning-text">Ne pas appliquer cremes avant consultation medicale | Do not apply creams before medical consultation</div>
+                            <div class="warning-fr">Risque de pieger le produit chimique dans la peau</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ingestion -->
+            <div class="instruction ingestion">
+                <div class="instruction-header" onclick="toggleInstruction(this)">
+                    <div class="instruction-number">4</div>
+                    <div class="instruction-icon-main">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div class="instruction-title">الابتلاع | Ingestion</div>
+                    <div class="instruction-toggle">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                <div class="instruction-content">
+                    <ul class="instruction-steps">
+                        <li class="instruction-step">
+                            <span class="step-number">1</span>
+                            <div class="step-text">
+                                <div class="step-ar">لا تحاول إحداث القيء أبداً - خطر ثقف المريء والمعدة</div>
+                                <div class="step-fr">Ne jamais faire vomir - risque de perforation oesophage et estomac</div>
+                                <div class="step-en">Never induce vomiting - risk of perforation of esophagus and stomach</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">2</span>
+                            <div class="step-text">
+                                <div class="step-ar">اشطف الفم بالماء إذا كان المصاب واعياً وقادراً على البلع</div>
+                                <div class="step-fr">Rincer bouche avec eau si victime consciente et capable d'avaler</div>
+                                <div class="step-en">Rinse mouth with water if victim conscious and able to swallow</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">3</span>
+                            <div class="step-text">
+                                <div class="step-ar">أعطِ المصاب ماءً أو حليباً للشرب (200-300 مل) للتخفيف</div>
+                                <div class="step-fr">Donner eau ou lait (200-300ml) pour diluer - seulement si consciente</div>
+                                <div class="step-en">Give water or milk (200-300ml) to dilute - only if conscious</div>
+                            </div>
+                        </li>
+                        <li class="instruction-step">
+                            <span class="step-number">4</span>
+                            <div class="step-text">
+                                <div class="step-ar">اتصل فوراً بمركز مكافحة التسمّم: 023 36 77 77 أو 10 32</div>
+                                <div class="step-fr">Appeler immediatement Centre Antipoison: 023 36 77 77 ou 10 32</div>
+                                <div class="step-en">Call Poison Center immediately: 023 36 77 77 or 10 32 - urgent transport</div>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="warning-box">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <div class="warning-ar">خطر الثقب - تآكل شديد في الجهاز الهضمي | احتفظ بملصق المنتج للطبيب - أخبره بالكمية المبتلعة</div>
+                            <div class="warning-text">Risque de perforation - corrosion severe du tube digestif | Risk of perforation</div>
+                            <div class="warning-fr">Gardez l'etiquette du produit pour le medecin - informez de la quantite ingernee</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FDS / SDS Download Section -->
+        <div class="fds-section">
+            <div class="fds-title">
+                <div class="fds-title-icon">
+                    <i class="fa-solid fa-file-pdf"></i>
+                </div>
+                <span>FDS / SDS - Fiches de Donnees de Securite</span>
+            </div>
+            <div class="fds-grid">
+                <a href="https://www.fishersci.fr/store/msds?partNumber=10164560&productDescription=Perchloric+acid,+for+analysis,+ca.+70%25+1L+solution&countryCode=FR&language=fr" 
+                   target="_blank" rel="noopener noreferrer" class="fds-btn fds-btn-french"
+                   onclick="handleFdsDownload(event, 'fr')">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>FDS Francais (PDF)</span>
+                </a>
+                <a href="https://www.carlroth.com/downloads/sdb/en/A/SDB_AE01_AU_EN.pdf" 
+                   target="_blank" rel="noopener noreferrer" download="SDS_Perchloric_Acid_HClO4_EN.pdf" class="fds-btn fds-btn-english"
+                   onclick="handleFdsDownload(event, 'en')">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>SDS English (PDF)</span>
+                </a>
+            </div>
+            <div class="fds-hint">
+                <i class="fa-solid fa-circle-info"></i> 
+                Cliquez pour telecharger la fiche de securite complete au format PDF
+            </div>
+        </div>
+
+        <footer>
+            <strong>Fiche d'urgence numerique</strong><br>
+            Acide perchlorique HClO4 - Systeme de reponse d'urgence<br>
+            <span style="color: #94a3b8; font-size: 0.65rem; margin-top: 5px; display: block;">
+                Algeria 2026 - v6.0 Fiche d'urgence Acide Perchlorique
+            </span>
+        </footer>
+    </div>
+
+    <script>
+        // ===== Toggle EPI Items =====
+        function toggleEpi(item) {
+            item.classList.toggle('active');
+        }
+
+        // ===== Toggle Instructions =====
+        function toggleInstruction(header) {
+            const instruction = header.parentElement;
+            instruction.classList.toggle('active');
+        }
+
+        // ===== FDS/SDS Download Handler =====
+        function handleFdsDownload(event, lang) {
+            // The href already opens in new tab via target="_blank"
+            // This adds a visual feedback
+            const btn = event.currentTarget;
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Chargement...</span>';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> <span>Ouvert!</span>';
+                setTimeout(() => {
+                    btn.innerHTML = originalContent;
+                }, 1500);
+            }, 800);
+        }
+
+        // ===== Emergency Response Timer =====
+        let elapsedTime = 0;
+        const maxTime = 900;
+        const timerElement = document.getElementById('goldenTimer');
+        const displayElement = document.getElementById('timerDisplay');
+        
+        function updateTimer() {
+            const minutes = Math.floor(elapsedTime / 60);
+            const seconds = elapsedTime % 60;
+            displayElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            const percentage = (elapsedTime / maxTime) * 100;
+            
+            if (percentage < 50) {
+                timerElement.className = 'golden-timer';
+            } else if (percentage < 75) {
+                timerElement.className = 'golden-timer warning';
+            } else {
+                timerElement.className = 'golden-timer danger';
+            }
+            
+            if (elapsedTime < maxTime) {
+                elapsedTime++;
+            }
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // ===== Alert Functions =====
+        function showAlert() {
+            document.getElementById('alertModal').classList.add('active');
+        }
+
+        function closeAlert() {
+            document.getElementById('alertModal').classList.remove('active');
+        }
+
+        function sendEmergencyAlert() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition((position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    alert('Envoye! Position: ' + lat.toFixed(4) + ', ' + lon.toFixed(4));
+                    closeAlert();
+                }, () => {
+                    alert('Alerte envoyee!');
+                    closeAlert();
+                });
+            } else {
+                alert('Alerte envoyee!');
+                closeAlert();
+            }
+        }
+
+        // ===== Flash Sync =====
+        setInterval(() => {
+            const lights = document.querySelectorAll('.flashing-light');
+            lights.forEach((light, index) => {
+                setTimeout(() => {
+                    light.style.animation = 'none';
+                    light.offsetHeight;
+                    light.style.animation = 'flash 0.8s infinite';
+                }, index * 200);
+            });
+        }, 5000);
+
+        // ===== Close Modal on Outside Click =====
+        document.getElementById('alertModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('alertModal')) {
+                closeAlert();
+            }
+        });
+    </script>
+</body>
+</html>
+```
